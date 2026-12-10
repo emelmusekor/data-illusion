@@ -81,7 +81,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 .media>h2{font-size:14px;font-weight:700;color:var(--accent);margin:0 0 14px}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:0 0 22px}
 .figs figure{margin:0;min-width:0}
-.figs img{display:block;width:100%;max-width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:var(--surface)}
+.figs img{display:block;width:100%;max-width:100%;height:210px;object-fit:contain;border-radius:6px;border:1px solid var(--line);background:var(--surface)}
 .figs figcaption{font-size:13px;line-height:1.55;margin-top:7px}
 .figs .cr{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;overflow-wrap:anywhere}
 .links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -220,7 +220,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
     var links=list.filter(function(m){return m.type!=='image'&&(!only||only===m.type||(only==='short'&&m.type==='reel'));});
     if(imgs.length){ var figs=el('div','figs'); imgs.forEach(function(m){
       var f=el('figure'), im=el('img'); im.src='img/'+m.file; im.alt=m.title; im.loading='lazy'; f.appendChild(im);
-      var cap=el('figcaption',null,m.title+(m.why?' '+m.why:'')); var cr=el('span','cr');
+      var cap=el('figcaption'); cap.appendChild(el('strong',null,m.title)); if(m.why)cap.appendChild(document.createTextNode(' '+m.why)); var cr=el('span','cr');
       var a=el('a',null,(m.credit||'저작자 미상')+' · '+(m.license||'')); a.href=m.source; cr.appendChild(a); cap.appendChild(cr); f.appendChild(cap); figs.appendChild(f);
     }); box.appendChild(figs); }
     if(links.length){ var ul=el('ul','links'); links.forEach(function(m){
@@ -316,7 +316,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
   var timer=null;
   q.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(function(){ var t=q.value.trim(); if(!loaded)return; if(t.length>=2)search(t); else route(); },160); });
   window.addEventListener('hashchange',function(){ if(!pending)q.value=''; route(); });
-  fetch('book.json').then(function(r){return r.json();}).then(function(d){ BOOK=d; d.forEach(function(c){byId[c.id]=c;}); loaded=true; route(); })
+  fetch('book.json?v=12110746').then(function(r){return r.json();}).then(function(d){ BOOK=d; d.forEach(function(c){byId[c.id]=c;}); loaded=true; route(); })
     .catch(function(){ var p=el('p','meta','본문을 불러오지 못했습니다. 새로 고침해 주세요.'); toc.insertBefore(p,toc.children[3]||null); });
 })();
 </script>
