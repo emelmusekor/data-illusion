@@ -146,7 +146,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
 <main>
   <div class="col" id="toc">
     <p class="series">시리즈 「거대한 튜링 테스트」</p>
-    <nav class="vols"><span class="vol on">1권 네, 저는 사람입니다</span><a class="vol" href="../v2/">2권 읽어 보진 않았지만 맞을 겁니다</a><a class="vol" href="../">3권 데이터로 학습한다는 착각</a></nav>
+    <div class="vols"><span class="vol on">1권 네, 저는 사람입니다</span><a class="vol" href="../v2/">2권 읽어 보진 않았지만 맞을 겁니다</a><a class="vol" href="../">3권 데이터로 학습한다는 착각</a></div>
     <h1>네, 저는 사람입니다</h1>
     <p class="sub">거대한 튜링 테스트와 50점짜리 인간</p>
     <p class="meta">8편 · 58,101자 · 2026.12.11 원고</p>
@@ -283,7 +283,7 @@ mark{background:var(--mark);color:inherit;border-radius:2px;padding:0 1px}
   var timer=null;
   q.addEventListener('input',function(){ clearTimeout(timer); timer=setTimeout(function(){ var t=q.value.trim(); if(!loaded)return; if(t.length>=2)search(t); else route(); },160); });
   window.addEventListener('hashchange',function(){ if(!pending)q.value=''; route(); });
-  fetch('book.json?v=12111924').then(function(r){return r.json();}).then(function(d){ BOOK=d; d.forEach(function(c){byId[c.id]=c;}); loaded=true; route(); })
+  fetch('book.json?v=12111926').then(function(r){return r.json();}).then(function(d){ BOOK=d; d.forEach(function(c){byId[c.id]=c;}); loaded=true; route(); })
     .catch(function(){ var p=el('p','meta','본문을 불러오지 못했습니다. 새로 고침해 주세요.'); toc.insertBefore(p,toc.children[3]||null); });
 })();
 </script>
